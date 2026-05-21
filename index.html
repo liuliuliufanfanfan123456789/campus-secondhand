@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>校园二手交易平台</title>
+    <style>
+        :root {
+            --primary: #2d8cf0;
+            --primary-dark: #1b6ec2;
+            --primary-light: #e8f4fd;
+            --bg: #f5f7fa;
+            --card: #ffffff;
+            --text: #333333;
+            --text-light: #666666;
+            --text-lighter: #999999;
+            --border: #e8ecf1;
+            --danger: #e53e3e;
+            --shadow-sm: 0 1px 3px rgba(0,0,0,0.06);
+            --shadow: 0 2px 12px rgba(0,0,0,0.08);
+            --shadow-lg: 0 8px 30px rgba(0,0,0,0.12);
+            --radius-sm: 6px;
+            --radius: 10px;
+            --radius-lg: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Helvetica Neue', sans-serif;
+            background: #f0f2f5;
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .navbar {
+            background: #ffffff;
+            border-bottom: 1px solid var(--border);
+            padding: 0 40px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .navbar .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            text-decoration: none;
+        }
+
+        .navbar .logo .logo-icon {
+            font-size: 28px;
+        }
+
+        .navbar .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            list-style: none;
+        }
+
+        .navbar .nav-links li a {
+            display: block;
+            padding: 10px 20px;
+            text-decoration: none;
+            color: var(--text-light);
+            font-size: 15px;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .navbar .nav-links li a:hover {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .navbar .nav-links li a.active {
+            background: var(--primary);
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        .navbar .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: var(--text-light);
+        }
+
+        .navbar .btn-logout {
+            padding: 8px 16px;
+            border: 1px solid #e0e0e0;
+            background: #fff;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 13px;
+            color: var(--text-light);
+            transition: all 0.2s;
+        }
+
+        .navbar .btn-logout:hover {
+            border-color: var(--danger);
+            color: var(--danger);
+            background: #fff5f5;
+        }
+
+        .main-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px 40px;
+            min-height: calc(100vh - 64px);
+        }
+
+        .page-header {
+            margin-bottom: 28px;
+        }
+
+        .page-header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            color: #1a1a2e;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .page-header .subtitle {
+            color: var(--text-lighter);
+            font-size: 14px;
+            margin-top: 4px;
+        }
+
+        .login-page-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 80vh;
+        }
+
+        .login-box {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 50px 45px;
+            width: 100%;
+            max-width: 440px;
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+        }
+
+        .login-box .login-logo {
+            font-size: 60px;
+            margin-bottom: 10px;
+        }
+
+        .login-box h2 {
+            font-size: 24px;
+            color: #1a1a2e;
+            margin-bottom: 5px;
+        }
+
+        .login-box .login-subtitle {
+            color: #999;
+            font-size: 14px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 16px;
+            border: 2px solid #e8ecf1;
+            border-radius: var(--radius);
+            font-size: 15px;
+            font-family: inherit;
+            outline: none;
+            transition: all 0.2s;
+            background: #fafbfc;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--primary);
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(45,140,240,0.08);
+        }
+
+        .form-group textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 28px;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            letter-spacing: 0.3px;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: #fff;
+            width: 100%;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 4px 15px rgba(45,140,240,0.35);
+            transform: translateY(-1px);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.98);
+        }
+
+        .btn-danger {
+            background: #fff;
+            color: var(--danger);
+            border: 2px solid var(--danger);
+        }
+
+        .btn-danger:hover {
+            background: #fff5f5;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 13px;
+            border-radius: var(--radius-sm);
+        }
+
+        .goods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .goods-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: all 0.2s;
+            cursor: pointer;
+            border: 1px solid transparent;
+        }
+
+        .goods-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .goods-card .card-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background: #f5f5f5;
+        }
+
+        .goods-card .card-body {
+            padding: 16px;
+        }
+
+        .goods-card .card-title {
+            font-size: 16px;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 6px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .goods-card .card-price {
+            color: var(--danger);
+            font-size: 22px;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .goods-card .card-desc {
+            color: #888;
+            font-size: 13px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            margin-bottom: 10px;
+            min-height: 36px;
+        }
+
+        .goods-card .card-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid #f5f5f5;
+            font-size: 12px;
+            color: #aaa;
+        }
+
+        .tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 3px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .category-card {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 28px 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            box-shadow: var(--shadow-sm);
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            border-color: var(--primary);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .category-card .cat-icon {
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .category-card .cat-name {
+            font-size: 16px;
+            font-weight: 600;
+            color: #1a1a2e;
+            margin-bottom: 4px;
+        }
+
+        .category-card .cat-count {
+            font-size: 13px;
+            color: #999;
+        }
+
+        .publish-form {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 35px;
+            max-width: 700px;
+            box-shadow: var(--shadow);
+        }
+
+        .publish-form .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .image-upload-area {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        .upload-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background: #f0f4ff;
+            color: var(--primary);
+            border-radius: var(--radius);
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            border: 1px dashed var(--primary);
+            transition: all 0.2s;
+        }
+
+        .upload-btn:hover {
+            background: #e0ecff;
+        }
+
+        .preview-image {
+            width: 140px;
+            height: 140px;
+            border-radius: var(--radius);
+            object-fit: cover;
+            border: 2px solid #e0e0e0;
+            background: #fafbfc;
+        }
+
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 24px;
+        }
+
+        .profile-sidebar {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            height: fit-content;
+        }
+
+        .profile-sidebar .avatar-lg {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #2d8cf0, #4facfe);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 38px;
+            color: #fff;
+            margin: 0 auto 12px;
+        }
+
+        .profile-sidebar .user-name {
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .profile-sidebar .user-role {
+            color: #999;
+            font-size: 13px;
+            margin-bottom: 20px;
+        }
+
+        .profile-sidebar .stat-row {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .profile-sidebar .stat-item {
+            flex: 1;
+            background: #f9fafb;
+            border-radius: var(--radius);
+            padding: 14px 10px;
+        }
+
+        .profile-sidebar .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .profile-sidebar .stat-label {
+            font-size: 11px;
+            color: #999;
+        }
+
+        .profile-main {
+            background: #fff;
+            border-radius: var(--radius-lg);
+            padding: 30px;
+            box-shadow: var(--shadow);
+        }
+
+        .profile-main h3 {
+            margin-bottom: 16px;
+            font-size: 18px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 80px 20px;
+            color: #bbb;
+            grid-column: 1 / -1;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 70px;
+            margin-bottom: 16px;
+        }
+
+        .empty-state p {
+            font-size: 16px;
+            margin-bottom: 16px;
+        }
+
+        .filter-bar {
+            background: #fff;
+            border-radius: var(--radius);
+            padding: 12px 20px;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: var(--shadow-sm);
+            flex-wrap: wrap;
+        }
+
+        .filter-bar span {
+            font-weight: 600;
+            color: var(--text-light);
+            font-size: 14px;
+        }
+
+        .filter-bar .filter-tag {
+            display: inline-block;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .filter-bar .clear-filter {
+            color: var(--danger);
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            margin-left: auto;
+        }
+
+        .filter-bar .clear-filter:hover {
+            text-decoration: underline;
+        }
+
+        .toast-container {
+            position: fixed;
+            top: 24px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        .toast {
+            background: #1a1a2e;
+            color: #fff;
+            padding: 14px 28px;
+            border-radius: 30px;
+            font-size: 14px;
+            font-weight: 600;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            animation: toastIn 0.35s ease, toastOut 0.35s ease 1.8s forwards;
+            white-space: nowrap;
+        }
+
+        @keyframes toastIn {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes toastOut {
+            from { opacity: 1; transform: translateY(0); }
+            to { opacity: 0; transform: translateY(-30px); }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 0 16px;
+            }
+            .navbar .nav-links li a {
+                padding: 8px 10px;
+                font-size: 13px;
+            }
+            .main-container {
+                padding: 20px 16px;
+            }
+            .goods-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+                gap: 12px;
+            }
+            .goods-card .card-img {
+                height: 140px;
+            }
+            .publish-form .form-row {
+                grid-template-columns: 1fr;
+            }
+            .profile-layout {
+                grid-template-columns: 1fr;
+            }
+            .category-grid {
+                grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+                gap: 10px;
+            }
+            .login-box {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar" id="navbar">
+        <a class="logo" onclick="goHome()">
+            <span class="logo-icon">🎓</span> 校园二手交易
+        </a>
+        <ul class="nav-links" id="nav-links">
+            <li><a onclick="switchPage('index')" data-page="index" class="active">🏠 首页</a></li>
+            <li><a onclick="switchPage('category')" data-page="category">📂 分类</a></li>
+            <li><a onclick="switchPage('publish')" data-page="publish">➕ 发布</a></li>
+            <li><a onclick="switchPage('profile')" data-page="profile">👤 我的</a></li>
+        </ul>
+        <div class="user-info">
+            <span id="navbar-username">未登录</span>
+            <button class="btn-logout" id="btn-logout" onclick="doLogout()" style="display:none;">退出</button>
+        </div>
+    </nav>
+
+    <div class="main-container">
+
+        <!-- 登录页 -->
+        <div id="page-login" class="page-content">
+            <div class="login-page-wrapper">
+                <div class="login-box">
+                    <div class="login-logo">🎓</div>
+                    <h2>校园二手交易平台</h2>
+                    <p class="login-subtitle">同学之间 · 闲置流转 · 物尽其用</p>
+                    <div class="form-group">
+                        <label>👤 学号/账号</label>
+                        <input type="text" id="login-user" placeholder="请输入学号或账号" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label>🔒 密码</label>
+                        <input type="password" id="login-pwd" placeholder="请输入密码">
+                    </div>
+                    <button class="btn btn-primary" id="login-btn">🚀 登录进入平台</button>
+                    <p style="margin-top:14px;font-size:12px;color:#bbb;">提示：输入任意账号密码即可体验完整功能</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 首页 -->
+        <div id="page-index" class="page-content" style="display:none;">
+            <div class="page-header">
+                <h1>🏠 校园二手集市</h1>
+                <p class="subtitle">浏览全校同学发布的闲置好物</p>
+            </div>
+            <div id="filter-bar-container"></div>
+            <div class="goods-grid" id="goods-grid"></div>
+        </div>
+
+        <!-- 分类页 -->
+        <div id="page-category" class="page-content" style="display:none;">
+            <div class="page-header">
+                <h1>📂 商品分类</h1>
+                <p class="subtitle">按类别浏览你感兴趣的商品</p>
+            </div>
+            <div class="category-grid" id="category-grid"></div>
+        </div>
+
+        <!-- 发布页 -->
+        <div id="page-publish" class="page-content" style="display:none;">
+            <div class="page-header">
+                <h1>✍️ 发布闲置商品</h1>
+                <p class="subtitle">把你不用的好物分享给需要的同学</p>
+            </div>
+            <div class="publish-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>📝 商品名称</label>
+                        <input type="text" id="pub-name" placeholder="例如：九成新iPad Pro 2024">
+                    </div>
+                    <div class="form-group">
+                        <label>💰 售价（元）</label>
+                        <input type="number" id="pub-price" placeholder="请输入价格" min="0" step="0.01">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>📂 商品分类</label>
+                    <select id="pub-category">
+                        <option value="数码电子产品">💻 数码电子产品</option>
+                        <option value="宿舍生活用品">🏠 宿舍生活用品</option>
+                        <option value="教材学习书籍">📖 教材学习书籍</option>
+                        <option value="运动户外器材">⚽ 运动户外器材</option>
+                        <option value="服饰美妆配饰">👗 服饰美妆配饰</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>📋 商品描述</label>
+                    <textarea id="pub-desc" placeholder="描述商品成色、使用时长、出售原因、有无瑕疵等详细信息..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label>📷 商品图片</label>
+                    <div class="image-upload-area">
+                        <label class="upload-btn" for="pub-image">📎 点击上传图片</label>
+                        <input type="file" id="pub-image" accept="image/*" style="display:none;" onchange="previewImage()">
+                        <img class="preview-image" id="pub-preview" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Crect fill='%23fafbfc' width='140' height='140'/%3E%3Ctext x='50%25' y='50%25' fill='%23ccc' font-size='13' text-anchor='middle' dy='.3em'%3E预览图%3C/text%3E%3C/svg%3E" alt="预览">
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="publish-btn" style="width:auto;padding:14px 40px;">✅ 确认发布</button>
+            </div>
+        </div>
+
+        <!-- 个人中心 -->
+        <div id="page-profile" class="page-content" style="display:none;">
+            <div class="page-header">
+                <h1>👤 个人中心</h1>
+                <p class="subtitle">管理你的账户和发布的商品</p>
+            </div>
+            <div class="profile-layout">
+                <div class="profile-sidebar">
+                    <div class="avatar-lg">🙋</div>
+                    <div class="user-name" id="profile-name">同学</div>
+                    <div class="user-role">校园认证用户</div>
+                    <div class="stat-row">
+                        <div class="stat-item">
+                            <div class="stat-value" id="stat-total">0</div>
+                            <div class="stat-label">平台商品总数</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-value" id="stat-my">0</div>
+                            <div class="stat-label">我发布的商品</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-danger" onclick="doLogout()" style="width:100%;">🚪 退出登录</button>
+                </div>
+                <div class="profile-main">
+                    <h3>📋 功能介绍</h3>
+                    <p style="color:#666;line-height:2;">
+                        ✅ 浏览全校同学发布的闲置商品<br>
+                        ✅ 按分类快速筛选感兴趣的商品<br>
+                        ✅ 一键发布自己的闲置物品<br>
+                        ✅ 上传商品图片，展示更直观<br>
+                        ✅ 数据保存在浏览器，安全可靠
+                    </p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="toast-container" id="toast-container"></div>
+
+    <script>
+        // ==================== 数据管理 ====================
+        const STORAGE_KEY = 'campus_goods_data';
+        const USER_KEY = 'campus_user_info';
+        let currentImageData = '';
+        let activeFilter = null;
+
+        function getGoods() {
+            try { return JSON.parse(localStorage.getItem(STORAGE_KEY)) || []; } catch (e) { return []; }
+        }
+
+        function saveGoods(data) {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        }
+
+        function getCurrentUser() {
+            return localStorage.getItem(USER_KEY);
+        }
+
+        function showToast(msg) {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = 'toast';
+            toast.textContent = msg;
+            container.appendChild(toast);
+            setTimeout(function() {
+                if (toast.parentNode) toast.parentNode.removeChild(toast);
+            }, 2200);
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str || '';
+            return div.innerHTML;
+        }
+
+        // ==================== 页面切换 ====================
+        let currentPage = 'login';
+
+        function switchPage(pageName) {
+            if (pageName !== 'login' && !getCurrentUser()) {
+                showToast('⚠️ 请先登录');
+                switchPage('login');
+                return;
+            }
+
+            document.querySelectorAll('.page-content').forEach(function(p) {
+                p.style.display = 'none';
+            });
+
+            const pageMap = {
+                'login': 'page-login',
+                'index': 'page-index',
+                'category': 'page-category',
+                'publish': 'page-publish',
+                'profile': 'page-profile'
+            };
+            const target = document.getElementById(pageMap[pageName]);
+            if (target) target.style.display = 'block';
+
+            document.querySelectorAll('#nav-links a').forEach(function(a) {
+                a.classList.remove('active');
+            });
+            const navLink = document.querySelector('#nav-links a[data-page="' + pageName + '"]');
+            if (navLink) navLink.classList.add('active');
+
+            updateNavbar();
+            currentPage = pageName;
+
+            if (pageName === 'index') renderIndex();
+            if (pageName === 'category') renderCategory();
+            if (pageName === 'profile') renderProfile();
+            if (pageName === 'publish') resetPublishForm();
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function goHome() {
+            activeFilter = null;
+            switchPage('index');
+        }
+
+        function filterByCategory(categoryName) {
+            activeFilter = categoryName;
+            switchPage('index');
+        }
+
+        function clearFilter() {
+            activeFilter = null;
+            renderIndex();
+            showToast('✅ 已显示全部商品');
+        }
+
+        function updateNavbar() {
+            const user = getCurrentUser();
+            const usernameEl = document.getElementById('navbar-username');
+            const logoutBtn = document.getElementById('btn-logout');
+            const navLinks = document.getElementById('nav-links');
+
+            if (user) {
+                usernameEl.textContent = '👋 ' + user;
+                logoutBtn.style.display = 'inline-block';
+                navLinks.style.display = 'flex';
+            } else {
+                usernameEl.textContent = '未登录';
+                logoutBtn.style.display = 'none';
+                navLinks.style.display = 'none';
+            }
+        }
+
+        // ==================== 登录 ====================
+        document.getElementById('login-btn').addEventListener('click', function() {
+            const user = document.getElementById('login-user').value.trim();
+            const pwd = document.getElementById('login-pwd').value.trim();
+            if (!user) return showToast('⚠️ 请输入账号');
+            if (!pwd) return showToast('⚠️ 请输入密码');
+            localStorage.setItem(USER_KEY, user);
+            showToast('✅ 登录成功！欢迎 ' + user);
+            updateNavbar();
+            activeFilter = null;
+            setTimeout(function() {
+                switchPage('index');
+            }, 300);
+        });
+
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' && currentPage === 'login') {
+                document.getElementById('login-btn').click();
+            }
+        });
+
+        function doLogout() {
+            if (confirm('确定要退出登录吗？')) {
+                localStorage.removeItem(USER_KEY);
+                currentImageData = '';
+                activeFilter = null;
+                showToast('👋 已退出登录');
+                updateNavbar();
+                setTimeout(function() {
+                    switchPage('login');
+                }, 200);
+            }
+        }
+
+        // ==================== 首页渲染 ====================
+        function renderIndex() {
+            const goods = getGoods();
+            const filtered = activeFilter ? goods.filter(function(g) {
+                return g.category === activeFilter;
+            }) : goods;
+            const container = document.getElementById('goods-grid');
+            const filterBarContainer = document.getElementById('filter-bar-container');
+
+            if (activeFilter) {
+                filterBarContainer.innerHTML =
+                    '<div class="filter-bar">' +
+                    '<span>🔍 当前筛选：</span>' +
+                    '<span class="filter-tag">' + escapeHtml(activeFilter) + '</span>' +
+                    '<span style="color:#999;font-size:13px;">（' + filtered.length + ' 件商品）</span>' +
+                    '<span class="clear-filter" onclick="clearFilter()">✕ 清除筛选</span>' +
+                    '</div>';
+            } else {
+                filterBarContainer.innerHTML = '';
+            }
+
+            if (filtered.length === 0) {
+                container.innerHTML =
+                    '<div class="empty-state">' +
+                    '<div class="empty-icon">📭</div>' +
+                    '<p>' + (activeFilter ? '该分类下暂无商品' : '还没有商品，快来发布第一个吧！') + '</p>' +
+                    (activeFilter ?
+                        '<a style="color:#2d8cf0;cursor:pointer;font-size:15px;" onclick="clearFilter()">查看全部商品 →</a>' :
+                        '<button class="btn btn-primary btn-sm" onclick="switchPage(\'publish\')">➕ 发布商品</button>') +
+                    '</div>';
+                return;
+            }
+
+            let html = '';
+            filtered.forEach(function(item) {
+                html +=
+                    '<div class="goods-card">' +
+                    (item.image ?
+                        '<img class="card-img" src="' + item.image + '" alt="' + escapeHtml(item.name) +
+                        '" onerror="this.style.display=\'none\'">' :
+                        '<div class="card-img" style="display:flex;align-items:center;justify-content:center;font-size:50px;color:#ddd;">📦</div>'
+                        ) +
+                    '<div class="card-body">' +
+                    '<div class="card-title">' + escapeHtml(item.name) + '</div>' +
+                    '<div class="card-price">¥ ' + escapeHtml(String(item.price)) + '</div>' +
+                    '<div class="card-desc">' + escapeHtml(item.desc || '暂无描述') + '</div>' +
+                    '<div class="card-footer">' +
+                    '<span class="tag">' + escapeHtml(item.category) + '</span>' +
+                    '<span>' + escapeHtml(item.author || '同学') + ' · ' + escapeHtml(item.time || '刚刚') +
+                    '</span>' +
+                    '</div>' +
+                    '</div>' +
+                    '</div>';
+            });
+            container.innerHTML = html;
+        }
+
+        // ==================== 分类页渲染 ====================
+        function renderCategory() {
+            const cats = [
+                { name: '数码电子产品', icon: '💻' },
+                { name: '宿舍生活用品', icon: '🏠' },
+                { name: '教材学习书籍', icon: '📖' },
+                { name: '运动户外器材', icon: '⚽' },
+                { name: '服饰美妆配饰', icon: '👗' }
+            ];
+            const goods = getGoods();
+            const container = document.getElementById('category-grid');
+            let html =
+                '<div class="category-card" onclick="goHome()" style="border:2px solid var(--primary);">' +
+                '<div class="cat-icon">📋</div>' +
+                '<div class="cat-name">全部商品</div>' +
+                '<div class="cat-count">共 ' + goods.length + ' 件商品</div>' +
+                '</div>';
+            cats.forEach(function(cat) {
+                const count = goods.filter(function(g) { return g.category === cat.name; }).length;
+                html +=
+                    '<div class="category-card" onclick="filterByCategory(\'' + cat.name + '\')">' +
+                    '<div class="cat-icon">' + cat.icon + '</div>' +
+                    '<div class="cat-name">' + cat.name + '</div>' +
+                    '<div class="cat-count">' + count + ' 件商品</div>' +
+                    '</div>';
+            });
+            container.innerHTML = html;
+        }
+
+        // ==================== 发布 ====================
+        window.previewImage = function() {
+            const file = document.getElementById('pub-image').files[0];
+            if (!file) return;
+            if (file.size > 5 * 1024 * 1024) {
+                showToast('⚠️ 图片大小不能超过5MB');
+                document.getElementById('pub-image').value = '';
+                return;
+            }
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                currentImageData = e.target.result;
+                document.getElementById('pub-preview').src = currentImageData;
+            };
+            reader.readAsDataURL(file);
+        };
+
+        function resetPublishForm() {
+            document.getElementById('pub-name').value = '';
+            document.getElementById('pub-price').value = '';
+            document.getElementById('pub-category').value = '数码电子产品';
+            document.getElementById('pub-desc').value = '';
+            document.getElementById('pub-image').value = '';
+            currentImageData = '';
+            document.getElementById('pub-preview').src =
+                "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Crect fill='%23fafbfc' width='140' height='140'/%3E%3Ctext x='50%25' y='50%25' fill='%23ccc' font-size='13' text-anchor='middle' dy='.3em'%3E预览图%3C/text%3E%3C/svg%3E";
+        }
+
+        document.getElementById('publish-btn').addEventListener('click', function() {
+            const name = document.getElementById('pub-name').value.trim();
+            const price = document.getElementById('pub-price').value.trim();
+            const category = document.getElementById('pub-category').value;
+            const desc = document.getElementById('pub-desc').value.trim();
+
+            if (!name) return showToast('⚠️ 请填写商品名称');
+            if (!price || isNaN(price) || Number(price) <= 0) return showToast('⚠️ 请填写有效价格');
+            if (!desc) return showToast('⚠️ 请填写商品描述');
+
+            const now = new Date();
+            const timeStr = now.getFullYear() + '/' + (now.getMonth() + 1) + '/' + now.getDate() + ' ' + now.getHours() +
+                ':' + String(now.getMinutes()).padStart(2, '0');
+            const goods = getGoods();
+            goods.unshift({
+                name: name,
+                price: Number(price).toFixed(2),
+                category: category,
+                desc: desc,
+                image: currentImageData,
+                author: getCurrentUser(),
+                time: timeStr
+            });
+            saveGoods(goods);
+            showToast('✅ 发布成功！正在跳转首页...');
+            resetPublishForm();
+            setTimeout(function() {
+                switchPage('index');
+            }, 600);
+        });
+
+        // ==================== 个人中心 ====================
+        function renderProfile() {
+            const user = getCurrentUser() || '同学';
+            document.getElementById('profile-name').textContent = user;
+            const goods = getGoods();
+            document.getElementById('stat-total').textContent = goods.length;
+            document.getElementById('stat-my').textContent = goods.filter(function(g) {
+                return g.author === user;
+            }).length;
+        }
+
+        // ==================== 启动 ====================
+        function init() {
+            updateNavbar();
+            if (getCurrentUser()) {
+                switchPage('index');
+            } else {
+                switchPage('login');
+            }
+            renderCategory();
+        }
+
+        init();
+    </script>
+</body>
+</html>
